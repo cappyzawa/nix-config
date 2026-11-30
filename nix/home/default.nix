@@ -153,6 +153,11 @@ in
     # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
     stateVersion = "24.11";
 
+    # nixpkgs-unstable and home-manager master bump their release numbers
+    # independently, so the check only fires while master lags behind a
+    # nixpkgs branch-off.
+    enableNixpkgsReleaseCheck = false;
+
     # Home directory files
     file.".yamlfmt".source = ../../config/yamlfmt/config.yaml;
     file.".hammerspoon" = {
