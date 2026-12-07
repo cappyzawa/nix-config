@@ -82,6 +82,8 @@ subagent は、次のいずれかが成り立ち、main の context を守る利
 - 統合、trunk への書き込み、`verify` skill による検証は main だけが行う
 - 調査の fan-out は、1 件の lookup に 1 agent、比較に 2〜4、広い調査にだけ 10 以上を目安にする
 - model と effort は既定に任せ、起動時に変えたときは理由を visible text に 1 行添える
+- 作業を任せるだけのセッション（`start_session`）は、subagent と違って既定に任せず、必要がない限り opus で起こす
+  - 設計判断を含むなど上位の model が要るときだけ main と同じ model にし、その理由を visible text に 1 行添える
 
 ## テスト
 
