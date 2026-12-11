@@ -98,13 +98,9 @@ codex exec -s read-only <subagent flags> --cd <dir> "<バグの症状><試した
 codex exec -s read-only <subagent flags> --cd <dir> "<質問内容>。確認や質問は不要、具体的な提案を能動的に出してほしい。"
 ```
 
-## 手順
+## 結果の扱い
 
-1. `~/.claude/CLAUDE.md` の「検証とレビュー」、またはユーザー要求に従って、codex に委譲する対象を特定する
-2. プロンプトに「確認や質問は不要。具体的な提案・修正案・コード例を能動的に出してほしい」を必ず付ける
-3. 長文 (diff / コード片を含む) は Write tool で `<prompt-file>` に書き、stdin redirect で渡す。短ければ positional でも可
-4. `codex exec -s read-only <subagent flags> --cd <dir>` を Bash timeout 600000 で実行する
-5. Codex の指摘を要約してユーザーに報告する。即時対応する指摘と見送る指摘を分けて提示する
+Codex の指摘を要約してユーザーに報告し、即時対応する指摘と見送る指摘を分けて示す。
 
 ## 失敗時の切り分け
 
