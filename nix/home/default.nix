@@ -385,9 +385,8 @@ in
         rm -rf "$CLAUDE_DIR/skills"
         ln -sfn "$REPO_ROOT/config/claude/skills" "$CLAUDE_DIR/skills"
 
-        # mods - symlink directory; settings env CLAUDE_CODE_PLUGIN_DIRS loads each mod from here
-        rm -rf "$CLAUDE_DIR/mods"
-        ln -sfn "$REPO_ROOT/config/claude/mods" "$CLAUDE_DIR/mods"
+        # Mods retired; drop the link earlier revisions created, which now dangles.
+        $DRY_RUN_CMD rm -rf "$CLAUDE_DIR/mods"
 
         # agent-browser ships its skill with the CLI so the two stay version-matched.
         # Point at the brew-managed stable path, not `agent-browser skills path`
