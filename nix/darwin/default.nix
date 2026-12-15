@@ -242,16 +242,13 @@ in
       StandardErrorPath = "/var/log/sleep-on-battery-only.log";
     };
 
-    # determinate-nixd already collects garbage on its own, but it cannot free
-    # paths that old system generations still reference, and nix.gc.automatic
-    # requires nix.enable. Only prune generations here and leave collection to
-    # determinate-nixd, which advises against running a second collector.
-    launchd.daemons.prune-system-generations.serviceConfig = {
+    # Stands in for nix.gc.automatic, which requires nix.enable. determinate-nixd
+    # collects only when it decides space is needed, so paths freed by pruning
+    # generations would otherwise stay in the store until then.
+    launchd.daemons.collect-garbage.serviceConfig = {
       ProgramArguments = [
-        "/nix/var/nix/profiles/default/bin/nix-env"
-        "--profile"
-        "/nix/var/nix/profiles/system"
-        "--delete-generations"
+        "/nix/var/nix/profiles/default/bin/nix-collect-garbage"
+        "--delete-older-than"
         "14d"
       ];
       StartCalendarInterval = [
@@ -261,8 +258,8 @@ in
           Minute = 0;
         }
       ];
-      StandardOutPath = "/var/log/prune-system-generations.log";
-      StandardErrorPath = "/var/log/prune-system-generations.log";
+      StandardOutPath = "/var/log/collect-garbage.log";
+      StandardErrorPath = "/var/log/collect-garbage.log";
     };
 
     # Disable nix-darwin's Nix management (using Determinate Nix)
