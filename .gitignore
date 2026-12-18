@@ -15,6 +15,7 @@ config/claude/skills/*
 !config/claude/skills/issue
 !config/claude/skills/ponchi
 !config/claude/skills/pull-request
+!config/claude/skills/understand
 !config/claude/skills/verify
 
 # Activation links pinned third-party skills (Nix store paths) here;
@@ -23,4 +24,5 @@ config/codex/skills/*
 !config/codex/skills/issue
 !config/codex/skills/ponchi
 !config/codex/skills/pull-request
+!config/codex/skills/understand
 !config/codex/skills/verify

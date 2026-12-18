@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>理解のページ</title>
+<style>
+  :root {
+    --paper: #f2eee4;
+    --paper-2: #e9e3d5;
+    --ink: #1b2330;
+    --ink-2: #5a6474;
+    --rule: #b9b2a1;
+    --accent: #cf4327;
+    --accent-wash: #cf432714;
+    --font: "Moralerspace Argon";
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #101a2b;
+      --paper-2: #16233a;
+      --ink: #e6ecf5;
+      --ink-2: #8fa0b8;
+      --rule: #33456392;
+      --accent: #ff7a59;
+      --accent-wash: #ff7a591f;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.75;
+    background-image:
+      linear-gradient(var(--rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
+    background-attachment: fixed;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background: var(--paper);
+    opacity: .9;
+    pointer-events: none;
+  }
+  main { position: relative; max-width: 1080px; margin: 0 auto; padding: 56px 32px 96px; }
+
+  .kicker { font-size: 11px; letter-spacing: .18em; color: var(--ink-2); }
+  h1 { font-weight: 700; font-size: clamp(24px, 4vw, 38px); line-height: 1.35; margin: 10px 0 0; }
+
+  .dan { margin-top: 44px; display: grid; grid-template-columns: 76px 1fr; gap: 0 20px; }
+  .rail { border-right: 1px solid var(--ink); font-size: 11px; color: var(--ink-2); letter-spacing: .12em; padding-top: 4px; }
+  .rail b { display: block; font-size: 34px; color: var(--ink); letter-spacing: 0; line-height: 1; margin-bottom: 6px; }
+  .from { font-size: 11px; letter-spacing: .14em; color: var(--accent); margin: 0 0 2px; }
+  .dan h2 { font-weight: 700; font-size: 20px; margin: 0 0 4px; }
+  .lede { margin: 0 0 18px; color: var(--ink-2); max-width: 46em; }
+
+  figure { margin: 0; border: 1px solid var(--ink); background: var(--paper); padding: 10px 6px 4px; }
+  svg { display: block; width: 100%; height: auto; font-family: var(--font); }
+  figcaption { font-size: 11px; color: var(--ink-2); padding: 6px 8px 4px; border-top: 1px dashed var(--rule); margin-top: 6px; }
+
+  /* 図の部品。凡例はここで決まる */
+  .box { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
+  .box.new { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 2.2; }
+  .box.off { stroke-dasharray: 5 4; stroke: var(--ink-2); }
+  .frame { fill: none; stroke: var(--rule); stroke-width: 1; }
+  .t { fill: var(--ink); font-size: 15px; font-weight: 700; }
+  .s { fill: var(--ink-2); font-size: 11.5px; }
+  .lbl { fill: var(--ink-2); font-size: 11.5px; }
+  .lbl.hot { fill: var(--accent); }
+  .wire { fill: none; stroke: var(--ink); stroke-width: 1.3; }
+  .wire.off { stroke: var(--ink-2); stroke-dasharray: 5 4; }
+  .wire.hot { stroke: var(--accent); stroke-width: 1.8; }
+  .num circle { fill: var(--ink); }
+  .num text { fill: var(--paper); font-size: 12px; text-anchor: middle; }
+  .num.hot circle { fill: var(--accent); }
+  .tag { fill: var(--ink-2); font-size: 10.5px; }
+  .node { cursor: pointer; }
+  .node:hover .box, .node.on .box { stroke-width: 3; }
+
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 18px; border-top: 1px solid var(--ink); }
+  .notes div { padding: 12px 16px 4px 0; }
+  .notes h3 { font-size: 11px; letter-spacing: .14em; color: var(--ink-2); margin: 0 0 4px; font-weight: 400; }
+  .notes p { margin: 0 0 8px; }
+  .k { color: var(--accent); font-weight: 700; }
+
+  .ask { margin-top: 18px; padding: 12px 16px; background: var(--paper-2); border-left: 3px solid var(--accent); }
+  .ask small { font-size: 11px; letter-spacing: .14em; color: var(--ink-2); display: block; }
+  .ans { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--rule); }
+  .ans b { font-size: 11px; letter-spacing: .14em; color: var(--accent); font-weight: 400; margin-right: 8px; }
+
+  .next { margin-top: 44px; display: grid; grid-template-columns: 76px 1fr; gap: 0 20px; color: var(--ink-2); }
+  .next .rail { border-right-style: dashed; }
+  .next p { margin: 0; border: 1px dashed var(--rule); padding: 14px 16px; }
+  #say { color: var(--ink); }
+
+  @media (max-width: 760px) {
+    .dan, .next { grid-template-columns: 1fr; }
+    .rail { border-right: 0; border-bottom: 1px solid var(--ink); margin-bottom: 12px; padding-bottom: 6px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">理解のページ</div>
+    <h1>{{依頼をユーザーの言葉のまま}}</h1>
+  </header>
+
+  <!--
+    段の形。1 段ぶんをこの形で書き、下の「次の段をここに足す」の直前に入れる。
+    図の中身と種類は自由。使える部品は style の「図の部品」にある class。
+
+    <section class="dan">
+      <div class="rail"><b>01</b>大枠</div>
+      <div>
+        <p class="from">④ から ／ 問い: ...</p>            2 段目以降だけ。どの箱から来たか、問われたこと
+        <h2>この段で言うことを 1 行で</h2>
+        <p class="lede">1〜2 文の補足</p>
+        <figure>
+          <svg viewBox="0 0 1000 440" role="img" aria-label="...">
+            <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+            <path class="wire" d="M220 215 H290" marker-end="url(#a1)"/>
+            <text class="lbl" x="228" y="206">依頼</text>
+            <g class="node" data-n="①">
+              <rect class="box" x="60" y="180" width="160" height="70"/>
+              <text class="t" x="78" y="210">名前</text><text class="s" x="78" y="232">役割を一言で</text>
+              <g class="num"><circle cx="60" cy="180" r="11"/><text x="60" y="184">1</text></g>
+            </g>
+          </svg>
+          <figcaption>図の読み方を 1 行で</figcaption>
+        </figure>
+        <div class="notes">
+          <div><h3>見出し</h3><p>2〜3 行まで</p></div>
+        </div>
+        <div class="ask">
+          <small>先に聞きたい前提（1 つ）</small>
+          質問
+          <span class="ans"><b>答え</b>ユーザーの答えを後から足す</span>
+        </div>
+      </div>
+    </section>
+  -->
+
+  <!-- 次の段をここに足す -->
+
+  <div class="next">
+    <div class="rail"><b>--</b>未作成</div>
+    <p>次の段はまだ無い。掘りたい箱を番号で指す。<br><span id="say"></span></p>
+  </div>
+</main>
+<script>
+  const say = document.getElementById('say');
+  document.addEventListener('click', (e) => {
+    const n = e.target.closest('.node');
+    if (!n) return;
+    document.querySelectorAll('.node.on').forEach((x) => x.classList.remove('on'));
+    n.classList.add('on');
+    const line = `${n.dataset.n} を掘って`;
+    say.textContent = `「${line}」`;
+    navigator.clipboard?.writeText(line).catch(() => {});
+  });
+</script>
+</body>
+</html>
