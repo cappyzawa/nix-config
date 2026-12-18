@@ -8,35 +8,6 @@ paths:
 
 This is a Nix Flake-based configuration for macOS using nix-darwin and Home Manager.
 
-## Directory Structure
-
-```
-.
-├── flake.nix          # Entry point: inputs, outputs, mkDarwin helper
-├── hosts/             # Machine-specific configuration (per-host directories)
-│   ├── arkedge/
-│   │   ├── default.nix        # Work Mac settings
-│   │   └── agent-instructions.md  # Host-specific additions to Claude and Codex instructions
-│   ├── cappyzawa/
-│   │   └── default.nix        # Personal Mac settings
-│   └── ubie/
-│       └── default.nix        # Work Mac settings
-├── nix/
-│   ├── darwin/        # nix-darwin configuration
-│   │   └── default.nix    # macOS system: Homebrew, system defaults, security
-│   ├── home/          # home-manager configuration
-│   │   └── default.nix    # User environment: packages, programs, dotfiles
-│   └── modules/       # Shared modules
-│       └── shared.nix
-└── config/            # Static configuration files (shared across hosts)
-    ├── agents/        # Cross-agent instructions and compatible skills
-    ├── claude/        # Claude Code-specific configuration
-    ├── codex/         # Codex-specific configuration
-    ├── borders/
-    ├── sketchybar/
-    └── ...
-```
-
 ## Configuration Flow
 
 ```
