@@ -21,18 +21,14 @@
       "Bash(cargo test *)",
       "Bash(cat *)",
       "Bash(codex exec -s read-only *)",
-      "Bash(find *)",
       "Bash(gh pr view *)",
-      "Bash(git add *)",
       "Bash(git branch *)",
-      "Bash(git commit *)",
       "Bash(git diff *)",
       "Bash(git log *)",
       "Bash(git show *)",
       "Bash(git status)",
       "Bash(go build *)",
       "Bash(go fmt *)",
-      "Bash(go mod *)",
       "Bash(go test *)",
       "Bash(go vet *)",
       "Bash(golangci-lint *)",
@@ -41,7 +37,6 @@
       "Bash(ls *)",
       "Bash(markdownlint *)",
       "Bash(make test *)",
-      "Bash(prettier *)",
       "Bash(rg *)",
       "Bash(shellcheck *)",
       "Bash(shfmt *)",
@@ -104,6 +99,8 @@
       "mcp__Claude_Browser__navigate"
     ],
     "deny": [
+      "Read(~/.aws/**)",
+      "Read(~/.ssh/**)",
       "Read(~/.zshrc.local)",
       "Read(~/.config/nix-config-local/claude-settings-secrets.json)"
     ]
