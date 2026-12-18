@@ -3,8 +3,7 @@
   "model": "claude-opus-5-5",
   "outputStyle": "Concise",
   "env": {
-    "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
-    "CLAUDE_CODE_STOP_HOOK_BLOCK_CAP": "20"
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "false"
   },
   "editorMode": "vim",
   "attribution": {
