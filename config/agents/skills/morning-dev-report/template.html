@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>朝の開発新聞｜{{日付}}</title>
+<style>
+:root {
+  --paper: #f2eee4;
+  --ink: #101b2d;
+  --accent: #bd381e;
+  --rule: #a39e92;
+  font-family: "Moralerspace Argon";
+  color: var(--ink);
+  background: var(--paper);
+}
+body { max-width: 1440px; margin: auto; padding: 2vw; overflow-wrap: anywhere; }
+header { display: flex; align-items: center; gap: 1vw; }
+header {
+  justify-content: space-between;
+  border-bottom: 2px solid;
+  padding-bottom: 1.1vw;
+  font-size: clamp(14px, 2.3vw, 34px);
+  font-weight: bold;
+}
+header strong { font-size: clamp(24px, 4.5vw, 68px); line-height: 1.1; }
+article { display: grid; grid-template-columns: 16% 1fr; margin: 2.4vw 0; }
+article + article, footer { border-top: 1px solid var(--rule); padding-top: 1.5em; }
+aside { border-right: 1px solid; padding-right: 1.4vw; font-size: clamp(14px, 1.35vw, 20px); }
+aside h2 { font-size: 1.18em; margin: 0 0 .65em; }
+aside h2::after { content: ""; display: block; width: 1.7em; border-bottom: .18em solid var(--accent); margin-top: .35em; }
+aside section + section { border-top: 1px solid var(--rule); margin-top: 2em; padding-top: 1em; }
+.status { display: inline-block; margin-top: .5em; color: white; background: var(--accent); padding: .12em .36em; }
+.story { min-width: 0; padding-left: 2.4vw; font-size: clamp(17px, 2vw, 30px); line-height: 1.65; }
+h1 { font-size: clamp(26px, 5.65vw, 84px); line-height: 1.25; margin: 0; letter-spacing: -.04em; text-wrap: balance; }
+.lead { font-size: 1.2em; font-weight: bold; margin: .45em 0 .9em; }
+.diagram { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 12em),1fr)); border-block: 1px dotted var(--rule); padding: 1em 0; }
+figure { margin: 0; padding: 0 .55em; text-align: center; min-width: 0; }
+figure + figure { border-left: 1px solid var(--rule); }
+figcaption { text-align: left; border-left: .24em solid var(--accent); padding-left: .5em; font-weight: bold; font-size: .9em; }
+figure img, svg { max-width: 100%; height: auto; font-family: inherit; }
+.result { display: inline-block; border: 2px solid; padding: 0 .55em; font-size: 1.32em; font-weight: bold; color: var(--accent); }
+a { color: var(--accent); font-weight: bold; text-underline-offset: .25em; }
+a:hover, a:focus-visible { color: var(--ink); }
+footer { line-height: 1.7; font-size: .95rem; }
+@media (max-width: 760px) {
+  body { padding: 5vw; }
+  header { align-items: start; flex-direction: column; padding-bottom: 1em; }
+  article { display: block; }
+  aside { display: flex; justify-content: space-between; gap: 1em; border: 0; padding: 1em 0; }
+  aside section + section { border: 0; margin: 0; padding: 0; }
+  aside h2 { font-size: 1.15em; }
+  h1 { text-wrap: wrap; }
+  .story { padding: 0; }
+  .diagram { grid-template-columns: 1fr; }
+  figure { padding: 0; }
+  figure + figure { border: 0; border-top: 1px solid var(--rule); padding-top: 1em; margin-top: 1em; }
+}
+</style>
+</head>
+<body>
+<header>
+  <strong>朝の開発新聞</strong>
+  <span>{{日付}}&emsp;朝刊</span>
+</header>
+<article>
+  <aside>
+    <section><h2>{{プロジェクト}}</h2>{{時刻と出典}}<br><span class="status">{{状態}}</span></section>
+    <section><h2>今朝の相談</h2>{{判断事項}}</section>
+  </aside>
+  <div class="story">
+    <h1>{{見出し}}</h1>
+    <p class="lead">{{要約}}</p>
+    <div class="diagram">
+      <figure>
+        <figcaption>{{図の説明}}</figcaption>
+        {{図}}
+        <strong class="result">{{結果}}</strong>
+      </figure>
+    </div>
+    <p>{{背景と検証}}</p>
+    {{根拠へのリンク}}
+  </div>
+</article>
+<footer>{{調査範囲と未確認事項}}</footer>
+</body>
+</html>
