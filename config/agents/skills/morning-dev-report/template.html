@@ -15,7 +15,7 @@
   background: var(--paper);
 }
 body { max-width: 1440px; margin: auto; padding: 2vw; overflow-wrap: anywhere; }
-header, header strong { display: flex; align-items: center; gap: 1vw; }
+header { display: flex; align-items: center; gap: 1vw; }
 header {
   justify-content: space-between;
   border-bottom: 2px solid;
@@ -24,7 +24,6 @@ header {
   font-weight: bold;
 }
 header strong { font-size: clamp(24px, 4.5vw, 68px); line-height: 1.1; }
-header img { width: 1.8em; }
 article { display: grid; grid-template-columns: 16% 1fr; margin: 2.4vw 0; }
 article + article, footer { border-top: 1px solid var(--rule); padding-top: 1.5em; }
 aside { border-right: 1px solid; padding-right: 1.4vw; font-size: clamp(14px, 1.35vw, 20px); }
@@ -61,7 +60,7 @@ footer { line-height: 1.7; font-size: .95rem; }
 </head>
 <body>
 <header>
-  <strong><img alt="" src="data:image/png;base64,{{日の出}}">朝の開発新聞</strong>
+  <strong>朝の開発新聞</strong>
   <span>{{日付}}&emsp;朝刊</span>
 </header>
 <article>
