@@ -41,6 +41,7 @@ figcaption { text-align: left; border-left: .24em solid var(--accent); padding-l
 figure img, svg { max-width: 100%; height: auto; font-family: inherit; }
 .result { display: inline-block; border: 2px solid; padding: 0 .55em; font-size: 1.32em; font-weight: bold; color: var(--accent); }
 a { color: var(--accent); font-weight: bold; text-underline-offset: .25em; }
+small a { color: inherit; font-weight: normal; }
 a:hover, a:focus-visible { color: var(--ink); }
 footer { line-height: 1.7; font-size: .95rem; }
 @media (max-width: 760px) {
@@ -79,7 +80,8 @@ footer { line-height: 1.7; font-size: .95rem; }
       </figure>
     </div>
     <p>{{背景と検証}}</p>
-    {{根拠へのリンク}}
+    <div>{{作業セッション}}</div>
+    <small>{{補足資料}}</small>
   </div>
 </article>
 <footer>{{調査範囲と未確認事項}}</footer>
