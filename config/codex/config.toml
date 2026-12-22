@@ -80,6 +80,7 @@ writable_roots = [
   "~/.npm",
   "~/.moon/cache",
   "~/.moon/registry",
+  "~/.local/share/morning-dev-report",
 ]
 
 [tui]
