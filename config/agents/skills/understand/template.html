@@ -13,6 +13,8 @@
     --rule: #b9b2a1;
     --accent: #cf4327;
     --accent-wash: #cf432714;
+    --now: #22705f;
+    --now-wash: #22705f17;
     --font: "Moralerspace Argon";
   }
   @media (prefers-color-scheme: dark) {
@@ -24,6 +26,8 @@
       --rule: #33456392;
       --accent: #ff7a59;
       --accent-wash: #ff7a591f;
+      --now: #6fcbb4;
+      --now-wash: #6fcbb41f;
     }
   }
   * { box-sizing: border-box; }
@@ -94,15 +98,82 @@
   .ans { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--rule); }
   .ans b { font-size: 11px; letter-spacing: .14em; color: var(--accent); font-weight: 400; margin-right: 8px; }
 
-  .next { margin-top: 44px; display: grid; grid-template-columns: 76px 1fr; gap: 0 20px; color: var(--ink-2); }
-  .next .rail { border-right-style: dashed; }
-  .next p { margin: 0; border: 1px dashed var(--rule); padding: 14px 16px; }
-  #say { color: var(--ink); }
+  .learned { margin-top: 18px; padding: 10px 16px; border-left: 3px solid var(--now); background: var(--now-wash); }
+  .learned small { font-size: 11px; letter-spacing: .14em; color: var(--ink-2); display: block; }
+  .learned ul { list-style: none; margin: 0; padding: 0; }
+  .learned b { color: var(--now); margin-right: 8px; }
+
+  /* ここから下は、script が段から作る部分 */
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--now); outline-offset: 3px; }
+  a { color: inherit; }
+  .part { margin-top: 40px; }
+  .part > h2 { font-size: 20px; margin: 0 0 4px; }
+  .part > .lede { margin-bottom: 14px; }
+  .scroll { overflow-x: auto; }
+
+  .map .upd .box { stroke: var(--now); }
+  .map .upd .box:not(.new) { fill: var(--now-wash); }
+  .map .upd .box.new { stroke: var(--accent); }
+  .map .text { color: var(--ink-2); font-size: 11.5px; line-height: 16px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; }
+  .pill rect { fill: var(--paper); stroke: var(--ink-2); }
+  .pill text { fill: var(--ink-2); font-size: 11px; text-anchor: middle; }
+  .upd .pill rect { fill: var(--now); stroke: var(--now); }
+  .upd .pill text { fill: var(--paper); }
+
+  .sums { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 28px; margin-top: 20px; }
+  .sums h3 { font-size: 14px; margin: 0; padding-bottom: 4px; border-bottom: 1px solid var(--ink); }
+  .sums ul { list-style: none; margin: 0; padding: 0; }
+  .sums li { padding: 10px 0; border-bottom: 1px dashed var(--rule); }
+  .sums small { display: block; color: var(--ink-2); font-size: 12px; }
+
+  .trace .edge { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .trace .lane { fill: var(--ink); font-size: 14px; font-weight: 700; }
+  .trace .stop { cursor: pointer; }
+  .trace .stop circle { fill: var(--ink); stroke: var(--ink); stroke-width: 1.8; }
+  .trace .stop .n { fill: var(--paper); font-size: 11px; text-anchor: middle; }
+  .trace .stop .name { fill: var(--ink); font-size: 11.5px; text-anchor: middle; paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
+  .trace .stop.old circle { fill: var(--paper); stroke: var(--ink-2); stroke-dasharray: 3 3; }
+  .trace .stop.old .n, .trace .stop.old .name { fill: var(--ink-2); }
+  .trace .stop.wait circle { fill: var(--paper); stroke: var(--accent); stroke-width: 3; }
+  .trace .stop.wait .n { fill: var(--accent); }
+  .trace .stop.on .name { fill: var(--now); font-weight: 700; text-decoration: underline; }
+  .trace .stop:hover circle { stroke-width: 4; }
+
+  .eda { border-top: 1px solid var(--ink); padding: 16px 0; }
+  .eda:last-child { border-bottom: 1px solid var(--ink); }
+  .eda > .head { display: grid; grid-template-columns: 76px 1fr auto; gap: 0 20px; width: 100%; align-items: baseline; }
+  .eda .mark { font-size: 24px; font-weight: 700; line-height: 1.3; }
+  .eda .now { font-weight: 700; font-size: 17px; line-height: 1.6; }
+  .eda .state { font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+  .eda .was { margin: 8px 0 0 96px; padding: 0; list-style: none; font-size: 13px; color: var(--ink-2); }
+  .eda .was b { font-weight: 400; margin-right: 8px; }
+  .eda:not(.open) .dan { display: none; }
+  .eda .dan { margin-top: 26px; }
+  .eda .dan .rail b { font-size: 26px; }
+  .dan h2 button { display: block; width: 100%; }
+  .dan h2 button::after { content: " −"; color: var(--ink-2); }
+  .dan.shut h2 button::after { content: " +"; }
+  .dan.shut > div:not(.rail) > :not(h2):not(.from):not(.over) { display: none; }
+  .dan.shut h2 { font-size: 16px; }
+  .dan.old h2 { color: var(--ink-2); font-weight: 400; }
+  .over { margin: 0 0 4px; font-size: 13px; color: var(--now); }
+
+  #toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 8px 16px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+  #toast.on { opacity: 1; }
 
   @media (max-width: 760px) {
-    .dan, .next { grid-template-columns: 1fr; }
+    main { padding: 32px 16px 80px; }
+    .dan { grid-template-columns: 1fr; }
+    .dan > div { min-width: 0; }
     .rail { border-right: 0; border-bottom: 1px solid var(--ink); margin-bottom: 12px; padding-bottom: 6px; }
+    figure { overflow-x: auto; }
+    figure svg { min-width: 720px; }
+    .eda > .head { grid-template-columns: 40px 1fr; }
+    .eda .state { grid-column: 2; }
+    .eda .was { margin-left: 60px; }
   }
+  @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
 </style>
 </head>
 <body>
@@ -115,9 +186,15 @@
   <!--
     段の形。1 段ぶんをこの形で書き、下の「次の段をここに足す」の直前に入れる。
     図の中身と種類は自由。使える部品は style の「図の部品」にある class。
+    段が 2 つ以上になるか、理解が変わると、地図、決めたこと、答え待ち、跡の図、箱ごとの枝を script が段から作る。手では書かない。
 
-    <section class="dan">
-      <div class="rail"><b>01</b>大枠</div>
+    段の属性（最初の段はどれも書かない）
+      data-box      どの枝の段か。最初の段にある箱の番号を 1 つ（8c を掘った段なら ⑧）
+      data-from     どの段から来たか。番号を空白で区切り、2 つ書くと枝が合流する。大枠から来たなら 01
+      data-revises  この段で結論が変わった、前の段の番号
+
+    <section class="dan" data-box="④" data-from="01" data-revises="">
+      <div class="rail"><b>02</b>8 字までの名前</div>
       <div>
         <p class="from">④ から ／ 問い: ...</p>            2 段目以降だけ。どの箱から来たか、問われたこと
         <h2>この段で言うことを 1 行で</h2>
@@ -125,10 +202,10 @@
         <figure>
           <svg viewBox="0 0 1000 440" role="img" aria-label="...">
             <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
-            <path class="wire" d="M220 215 H290" marker-end="url(#a1)"/>
-            <text class="lbl" x="228" y="206">依頼</text>
-            <g class="node" data-n="①">
-              <rect class="box" x="60" y="180" width="160" height="70"/>
+            <path class="wire" d="M240 224 H310" marker-end="url(#a1)"/>
+            <text class="lbl" x="248" y="215">依頼</text>
+            <g class="node" data-n="①">                    最初の段の箱は 170 x 88 以上。地図で説明が 2〜3 行に増える
+              <rect class="box" x="60" y="180" width="180" height="88"/>
               <text class="t" x="78" y="210">名前</text><text class="s" x="78" y="232">役割を一言で</text>
               <g class="num"><circle cx="60" cy="180" r="11"/><text x="60" y="184">1</text></g>
             </g>
@@ -138,7 +215,11 @@
         <div class="notes">
           <div><h3>見出し</h3><p>2〜3 行まで</p></div>
         </div>
-        <div class="ask">
+        <div class="learned">                              大枠の箱の理解が変わったときだけ。data-state は 途中 か 一段落
+          <small>この段で変わった理解</small>
+          <ul><li data-box="④" data-state="途中">箱の今の理解を 1 文で</li></ul>
+        </div>
+        <div class="ask" data-topic="何を決める問いかを短く">
           <small>先に聞きたい前提（1 つ）</small>
           質問
           <span class="ans"><b>答え</b>ユーザーの答えを後から足す</span>
@@ -147,23 +228,241 @@
     </section>
   -->
 
+  <div id="steps">
   <!-- 次の段をここに足す -->
-
-  <div class="next">
-    <div class="rail"><b>--</b>未作成</div>
-    <p>次の段はまだ無い。掘りたい箱を番号で指す。<br><span id="say"></span></p>
   </div>
 </main>
+<div id="toast" role="status"></div>
 <script>
-  const say = document.getElementById('say');
-  document.addEventListener('click', (e) => {
+  // file:// では自分のファイルを fetch で読めないので、隠した iframe に同じページを開かせ、版を postMessage で受け取る
+  const version = `${document.lastModified} ${document.documentElement.outerHTML.length}`;
+  const probing = window !== parent && location.search === '?probe';
+  if (probing) parent.postMessage({ understand: version }, '*');
+  else {
+    let probe;
+    addEventListener('message', (e) => {
+      if (!probe || e.source !== probe.contentWindow || !e.data?.understand) return;
+      probe.remove();
+      probe = null;
+      if (e.data.understand !== version) location.reload();
+    });
+    setInterval(() => {
+      if (document.hidden) return;
+      probe?.remove();
+      probe = document.createElement('iframe');
+      probe.hidden = true;
+      probe.src = `${location.href.split(/[?#]/)[0]}?probe`;
+      document.body.append(probe);
+    }, 2000);
+  }
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const html = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const svg = (tag, attrs, text) => {
+    const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const press = (e, f) => {
+    e.setAttribute('tabindex', '0');
+    e.setAttribute('role', 'button');
+    e.addEventListener('click', f);
+    e.addEventListener('keydown', (k) => {
+      if (k.key !== 'Enter' && k.key !== ' ') return;
+      k.preventDefault();
+      e.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+  };
+  const digit = (box) => box.replace(/[①-⑳]/g, (c) => c.codePointAt(0) - 0x245f);   // ⑧ → 8
+  const width = (text, px) => [...text].reduce((w, c) => w + (c.charCodeAt(0) < 256 ? px * .57 : px), 0);
+
+  const steps = $$('#steps > .dan').map((e) => {
+    const rail = $('.rail', e), no = $('b', rail).textContent.trim(), ask = $('.ask', e);
+    return {
+      e, no, ask, name: rail.textContent.replace(no, '').trim(),
+      box: e.dataset.box || '', from: (e.dataset.from || '').split(' ').filter(Boolean),
+      revises: (e.dataset.revises || '').split(' ').filter(Boolean),
+      wait: !!ask && !$('.ans', ask),
+      learned: $$('.learned li', e).map((li) => ({ box: li.dataset.box, state: li.dataset.state, text: li.textContent.trim() })),
+    };
+  });
+  for (const li of $$('.learned li')) li.prepend(html('b', '', digit(li.dataset.box)));
+  if (!probing) {
+    if (steps.length > 1 || steps[0]?.learned.length) build(steps);
+    else remember(steps[0]?.no);
+  }
+
+  function remember(open) {
+    sessionStorage.setItem(location.pathname, JSON.stringify({ count: steps.length, open }));
+  }
+
+  function build(steps) {
+    const root = steps[0], byNo = Object.fromEntries(steps.map((s) => [s.no, s]));
+    const revisedBy = Object.fromEntries(steps.flatMap((s) => s.revises.map((no) => [no, s])));
+    const nodes = Object.fromEntries($$('.node', root.e).map((n) => [n.dataset.n, n]));
+    const history = (box) => steps.flatMap((s) => s.learned.filter((l) => l.box === box).map((l) => ({ ...l, step: s })));
+    const boxes = [...new Set(steps.slice(1).map((s) => s.box))];
+    const title = (box) => box ? `${digit(box)} ${nodes[box] ? $('.t', nodes[box]).textContent : ''}`.trim() : '大枠';
+
+    const part = (head, lede, ...body) => {
+      const p = html('section', 'part');
+      p.append(html('h2', '', head), html('p', 'lede', lede), ...body);
+      $('#steps').before(p);
+      return p;
+    };
+    const figure = (cls, drawing, caption) => {
+      const f = html('figure', cls), sc = html('div', 'scroll');
+      sc.append(drawing);
+      f.append(sc, html('figcaption', '', caption));
+      return f;
+    };
+
+    const map = $('figure svg', root.e).cloneNode(true);
+    map.setAttribute('role', 'group');
+    const sums = html('div', 'sums');
+    part('今の理解', '箱を押すと、その箱を掘った枝が下で開く。',
+      figure('map', map, '緑は大枠のあとで理解が書き換わった箱、札の数字は書き換えた段。朱色は足すもの、破線は依頼の外にあるもの。'), sums);
+
+    for (const [head, wait, topic, text] of [
+      ['決めたこと', false, (s) => s.ask.dataset.topic, answer],
+      ['答え待ち', true, (s) => s.name, (s) => s.ask.dataset.topic],
+    ]) {
+      const col = html('div'), ul = html('ul');
+      for (const s of steps.filter((x) => x.ask && x.wait === wait && text(x))) {
+        const li = html('li'), a = html('a', '', text(s));
+        a.href = '#';
+        a.addEventListener('click', (e) => { e.preventDefault(); show(s); });
+        li.append(html('small', '', `${s.no} ${topic(s)}`), a);
+        ul.append(li);
+      }
+      if (!ul.children.length) ul.append(html('li', '', 'なし'));
+      col.append(html('h3', '', head), ul);
+      sums.append(col);
+    }
+
+    if (boxes.length > 1) part('たどった跡', '左から順に掘った段。上の線が大枠で、そこから箱ごとの枝に降りる。',
+      figure('', trace(), '破線の丸は後の段で結論が変わったもの、朱色の輪は答え待ち。押すとその段が開く。'));
+
+    const branches = part('箱ごとの枝', '見出しは今の理解。その下に、前の理解を段の番号つきで残す。');
+    for (const box of [...boxes, '']) {
+      const mine = steps.filter((s) => s.box === box), past = history(box), now = past.at(-1);
+      const b = html('div', 'eda'), head = html('button', 'head'), was = html('ul', 'was');
+      head.append(html('span', 'mark', box ? digit(box) : root.no),
+        html('span', 'now', box ? (now ? now.text : $('h2', mine.at(-1).e).textContent) : '最初に描いた大枠'),
+        html('span', 'state', [box && now?.state, `${mine.length} 段`].filter(Boolean).join('・')));
+      head.addEventListener('click', () => openBranch(b, !b.classList.contains('open')));
+      for (const l of past.slice(0, -1)) {
+        const li = html('li'), by = revisedBy[l.step.no];
+        li.append(html('b', '', l.step.no), html(by ? 's' : 'span', '', l.text), by ? ` ${by.no} で変わった` : '');
+        was.append(li);
+      }
+      b.append(head, was, ...mine.map((s) => s.e));
+      branches.append(b);
+    }
+
+    for (const s of steps) {
+      const h = $('h2', s.e), btn = html('button'), by = revisedBy[s.no];
+      btn.append(...h.childNodes);
+      h.append(btn);
+      btn.addEventListener('click', () => shut(s, !s.e.classList.contains('shut')));
+      if (by) {
+        s.e.classList.add('old');
+        h.before(html('p', 'over', `${by.no}「${by.name}」で結論が変わった`));
+      }
+    }
+
+    for (const n of $$('.node', map)) {
+      const box = n.dataset.n, now = history(box).at(-1), rect = $('rect', n), t = $('.t', n);
+      const at = (k) => +rect.getAttribute(k);
+      if (now) {
+        const x = +t.getAttribute('x'), y = +t.getAttribute('y') + 7, h = at('y') + at('height') - y - 2;
+        const f = svg('foreignObject', { x, y, width: at('x') + at('width') - x - 8, height: h });
+        const d = html('div', 'text', now.text);
+        d.style.webkitLineClamp = Math.max(1, Math.floor(h / 16));
+        d.title = now.text;
+        f.append(d);
+        $$('.s', n).forEach((s) => s.remove());
+        n.append(f);
+        n.classList.add('upd');
+      }
+      const label = now ? [boxes.includes(box) && now.state, `${now.step.no} で更新`].filter(Boolean).join('・')
+        : boxes.includes(box) ? '掘った' : 'まだ';
+      const w = width(label, 11) + 14, x = at('x') + at('width') - w - 8, y = at('y') - 9, g = svg('g', { class: 'pill' });
+      g.append(svg('rect', { x, y, width: w, height: 18, rx: 9 }), svg('text', { x: x + w / 2, y: y + 13 }, label));
+      n.append(g);
+      const last = steps.filter((s) => s.box === box).at(-1) || now?.step;
+      press(n, () => last && show(last));
+    }
+
+    // 読み直しのとき、段が増えていれば新しい段へ移り、増えていなければ開いていた段のままにする
+    const seen = JSON.parse(sessionStorage.getItem(location.pathname));
+    const added = !!seen && steps.length > seen.count;
+    if (added) {
+      // ブラウザが前のスクロール位置を戻した後に移る
+      addEventListener('load', () => setTimeout(() => steps.at(-1).e.scrollIntoView({ block: 'start' }), 100));
+    }
+    show(!added && byNo[seen?.open] || steps.at(-1), false);
+
+    function answer(s) {
+      return $$('.ans', s.ask).filter((a) => $('b', a)?.textContent.trim() === '答え')
+        .map((a) => a.textContent.trim().slice('答え'.length).trim()).join(' ');
+    }
+    function shut(s, on) {
+      s.e.classList.toggle('shut', on);
+      $('h2 button', s.e).setAttribute('aria-expanded', String(!on));
+    }
+    function openBranch(b, on) {
+      b.classList.toggle('open', on);
+      $('.head', b).setAttribute('aria-expanded', String(on));
+    }
+    function show(s, scroll = true) {
+      $$('.eda').forEach((b) => openBranch(b, b.contains(s.e)));
+      steps.forEach((x) => shut(x, x !== s));
+      $$('.stop').forEach((x) => x.classList.toggle('on', x.dataset.no === s.no));
+      remember(s.no);
+      if (scroll) s.e.scrollIntoView({ block: 'start' });
+    }
+    function trace() {
+      const lanes = ['', ...boxes], Y = 66;
+      const X = Math.max(88, ...steps.map((s) => width(s.name, 11.5) + 16));
+      const left = Math.max(...lanes.map((l) => width(title(l), 14))) + 48;
+      const px = (s) => left + steps.indexOf(s) * X, py = (s) => 34 + lanes.indexOf(s.box) * Y;
+      const d = svg('svg', { viewBox: `0 0 ${Math.max(1000, left + steps.length * X)} ${lanes.length * Y + 14}`, role: 'group', 'aria-label': '掘った順と枝分かれ', class: 'trace' });
+      lanes.forEach((l, i) => d.append(svg('text', { class: 'lane', x: 12, y: 39 + i * Y }, title(l))));
+      for (const s of steps) for (const no of s.from) {
+        const p = byNo[no];
+        if (!p) continue;
+        const [x0, y0, x1, y1] = [px(p), py(p), px(s), py(s)], turn = x1 - X;
+        d.append(svg('path', { class: 'edge', d: y0 === y1 ? `M${x0} ${y0} H${x1}` : `M${x0} ${y0} H${turn} C${turn + 50} ${y0} ${x1 - 50} ${y1} ${x1} ${y1}` }));
+      }
+      for (const s of steps) {
+        const g = svg('g', { class: ['stop', revisedBy[s.no] && 'old', s.wait && 'wait'].filter(Boolean).join(' '), 'data-no': s.no });
+        g.append(svg('circle', { cx: px(s), cy: py(s), r: 13 }), svg('text', { class: 'n', x: px(s), y: py(s) + 4 }, s.no),
+          svg('text', { class: 'name', x: px(s), y: py(s) + 30 }, s.name));
+        press(g, () => show(s));
+        d.append(g);
+      }
+      return d;
+    }
+  }
+
+  let timer;
+  document.addEventListener('click', async (e) => {
     const n = e.target.closest('.node');
     if (!n) return;
-    document.querySelectorAll('.node.on').forEach((x) => x.classList.remove('on'));
-    n.classList.add('on');
-    const line = `${n.dataset.n} を掘って`;
-    say.textContent = `「${line}」`;
-    navigator.clipboard?.writeText(line).catch(() => {});
+    const line = `「${n.dataset.n} を掘って」`;
+    const copied = await navigator.clipboard?.writeText(line.slice(1, -1)).then(() => true, () => false);
+    $('#toast').textContent = copied ? `${line}を写した` : line;
+    $('#toast').classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(() => $('#toast').classList.remove('on'), 1600);
   });
 </script>
 </body>
