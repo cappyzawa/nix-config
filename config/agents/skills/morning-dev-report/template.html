@@ -38,7 +38,7 @@ h1 { font-size: clamp(26px, 5.65vw, 84px); line-height: 1.25; margin: 0; letter-
 figure { margin: 0; padding: 0 .55em; text-align: center; min-width: 0; }
 figure + figure { border-left: 1px solid var(--rule); }
 figcaption { text-align: left; border-left: .24em solid var(--accent); padding-left: .5em; font-weight: bold; font-size: .9em; }
-figure img, svg { max-width: 100%; height: auto; font-family: inherit; }
+figure svg { display: block; width: 100%; max-width: 24em; height: auto; margin: .6em auto; fill: var(--ink); font-family: inherit; }
 .result { display: inline-block; border: 2px solid; padding: 0 .55em; font-size: 1.32em; font-weight: bold; color: var(--accent); }
 a { color: var(--accent); font-weight: bold; text-underline-offset: .25em; }
 small a { color: inherit; font-weight: normal; }
@@ -75,7 +75,9 @@ footer { line-height: 1.7; font-size: .95rem; }
     <div class="diagram">
       <figure>
         <figcaption>{{図の説明}}</figcaption>
-        {{図}}
+        <svg viewBox="0 0 360 160" role="img" aria-label="{{図から読み取れる変化}}">
+          {{変化を描くSVG図形とラベル}}
+        </svg>
         <strong class="result">{{結果}}</strong>
       </figure>
     </div>
