@@ -24,7 +24,14 @@ header {
   font-weight: bold;
 }
 header strong { font-size: clamp(24px, 3vw, 44px); line-height: 1.1; }
-article { display: grid; grid-template-columns: 16% 1fr; margin: 2.4vw 0; }
+nav { border-bottom: 1px solid var(--rule); padding: 1.1em 0; font-size: clamp(14px, 1.2vw, 17px); line-height: 1.5; }
+nav h2 { font-size: 1.1em; margin: 0 0 .5em; }
+nav ol { list-style: none; margin: 0; padding: 0; }
+nav li { display: grid; grid-template-columns: 5fr 4fr 5fr; gap: 0 1.4em; align-items: baseline; padding: .4em 0; border-top: 1px dotted var(--rule); }
+nav small { display: block; }
+nav a { color: var(--ink); }
+nav strong { color: var(--accent); }
+article { scroll-margin-top: 1em; display: grid; grid-template-columns: 16% 1fr; margin: 2.4vw 0; }
 article + article, footer { border-top: 1px solid var(--rule); padding-top: 1.5em; }
 aside { border-right: 1px solid; padding-right: 1.4vw; font-size: clamp(14px, 1.15vw, 16px); }
 aside h2 { font-size: 1.18em; margin: 0 0 .65em; }
@@ -48,6 +55,7 @@ footer { line-height: 1.7; font-size: .95rem; }
 @media (max-width: 760px) {
   body { padding: 5vw; }
   header { align-items: start; flex-direction: column; padding-bottom: 1em; }
+  nav li { grid-template-columns: 1fr; }
   article { display: block; }
   aside { display: flex; justify-content: space-between; gap: 1em; border: 0; padding: 1em 0; }
   aside section + section { border: 0; margin: 0; padding: 0; }
@@ -65,7 +73,13 @@ footer { line-height: 1.7; font-size: .95rem; }
   <strong>朝の開発新聞</strong>
   <span>{{日付}}&emsp;朝刊<br><small>{{対象期間}}</small></span>
 </header>
-<article>
+<nav aria-label="今朝の一覧">
+  <h2>今朝の一覧（{{記事の本数}}本、返事待ち{{返事待ちの本数}}本）</h2>
+  <ol>
+    <li><span><a href="#story-{{番号}}">{{見出し}}</a><small>{{プロジェクト}}</small></span><span>{{状態}}</span><span>{{相談の要点}}</span></li>
+  </ol>
+</nav>
+<article id="story-{{番号}}">
   <aside>
     <section><h2>{{プロジェクト}}</h2>{{時刻と出典}}<br><span class="status">{{状態}}</span></section>
     <section><h2>今朝の相談</h2>{{判断事項}}</section>
