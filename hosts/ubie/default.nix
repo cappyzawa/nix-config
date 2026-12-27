@@ -27,16 +27,6 @@
   home-manager.users.${currentUser} =
     { lib, ... }:
     {
-      shared.claudeMcpServers = {
-        atlassian = {
-          type = "http";
-          url = "https://mcp.atlassian.com/v1/mcp";
-        };
-        notion = {
-          type = "http";
-          url = "https://mcp.notion.com/mcp";
-        };
-      };
       # mise comes from Homebrew, so resolve it from PATH instead of a store path
       programs.zsh.initContent = lib.mkAfter ''
         zsh-defer eval "$(mise activate zsh)"
