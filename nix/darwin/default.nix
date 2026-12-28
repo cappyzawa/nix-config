@@ -278,7 +278,13 @@ in
       # The platform the configuration will be used on
       hostPlatform = "aarch64-darwin";
 
-      overlays = [ ];
+      overlays = [
+        (_final: prev: {
+          # krunkit only serves Colima's krunkit VM type, but it pulls in the
+          # gfxstream source build, which breaks on Darwin. Our profiles use vz.
+          colima = prev.colima.override { krunkit = null; };
+        })
+      ];
     };
 
     # User configuration
