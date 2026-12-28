@@ -357,6 +357,7 @@ in
       casks = [
         "1password"
         "raycast"
+        "rex-app"
         "claude"
         # Codex is shipped inside the ChatGPT app; the standalone `codex-app`
         # cask is discontinued upstream and gets disabled on 2027-07-12.

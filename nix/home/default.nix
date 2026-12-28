@@ -1987,6 +1987,11 @@ in
 
       # Alacritty is managed by programs.alacritty + akari-theme module
 
+      # Rex (linked to the checkout, not the store, so `rex config reload` picks
+      # up edits without a switch)
+      "rex/init.lua".source =
+        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/ghq/src/github.com/cappyzawa/nix-config/config/rex/init.lua";
+
       # Helix is managed by programs.helix + akari-theme module
 
       # pnpm global config (supply-chain hardening via release cooldown)
