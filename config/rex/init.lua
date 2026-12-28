@@ -30,3 +30,29 @@ for index = 1, 9 do
 end
 
 bind("w", "session.switch")
+
+local app_settings = {
+	["interface.appearance.scheme"] = "auto",
+	["interface.appearance.style"] = "glass",
+	["interface.toolbar.layout"] = "left",
+	["themes.dark.palette"] = "neon-arcade",
+	["terminal.typography.font"] = "Moralerspace Argon",
+	["terminal.typography.size"] = 18,
+	["terminal.keyboard.option"] = "sends_alt",
+	["terminal.cursor.style"] = "block",
+	["terminal.cursor.blink"] = "off",
+	["interface.pane_padding.horizontal"] = 5,
+	["interface.pane_padding.vertical"] = 5,
+}
+
+-- `rex.set` does not cover app settings yet, so they are applied by running
+-- this action once per machine and after each change.
+rex.action({
+	name = "apply_app_settings",
+	title = "Apply App Settings from init.lua",
+	run = function()
+		for name, value in pairs(app_settings) do
+			rex.client.queue("client.setting." .. name, { value = value })
+		end
+	end,
+})
