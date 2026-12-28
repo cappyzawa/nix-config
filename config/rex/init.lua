@@ -57,78 +57,10 @@ rex.action({
 	end,
 })
 
--- Rex starts from launchd, whose PATH has neither ghq nor the git it calls.
-local profile_bin = "/etc/profiles/per-user/" .. os.getenv("USER") .. "/bin"
-
-local function ghq(args)
-	local result, err = rex.exec({ profile_bin .. "/ghq", unpack(args) }, {
-		env = { PATH = profile_bin .. ":/usr/bin:/bin" },
-	})
-	if err ~= nil then
-		error(err, 0)
-	end
-	if not result.ok then
-		error(result.stderr, 0)
-	end
-	return result.stdout
-end
-
-local function call(method, args)
-	local result, err = rex.call(method, args)
-	if err ~= nil then
-		error(err, 0)
-	end
-	return result
-end
-
-local function open_sessions()
-	local ids = {}
-	for _, session in ipairs(call("session.list", {}).sessions) do
-		ids[session.label] = session.session_id
-	end
-	return ids
-end
-
-local function new_session(label, cwd)
-	return call("session.create", {
-		label = label,
-		initial_windows = {
-			{
-				layout = rex.layout.block({
-					flavor = "com.superlogical.terminal.shell",
-					options = { cwd = cwd },
-				}),
-			},
-		},
-	}).session_id
-end
-
-rex.action({
-	name = "open_repository",
-	title = "Open Repository…",
-	description = "Go to the session of a ghq repository, creating it if needed.",
-	run = function()
-		local open = open_sessions()
-		local items = {}
-		for path in ghq({ "list" }):gmatch("[^\n]+") do
-			local label = path:match("^[^/]+/(.+)$")
-			items[#items + 1] = {
-				id = path,
-				title = label,
-				icon = "folder",
-				detail = open[label] and "open" or nil,
-			}
-		end
-
-		local path = rex.ui.pick({ title = "Open repository", placeholder = "Filter repositories", items = items })
-		if path == nil then
-			return
-		end
-
-		local label = path:match("^[^/]+/(.+)$")
-		local root = ghq({ "root" }):gsub("%s+$", "")
-		local id = open[label] or new_session(label, root .. "/" .. path)
-		rex.client.queue("session.select", { session_id = id })
-	end,
+require("rex-workspaces").setup({
+	-- Rex starts from launchd, whose PATH lacks the Nix profile.
+	bin = "/etc/profiles/per-user/" .. os.getenv("USER") .. "/bin/rex-workspaces",
+	repos = "ghq list --full-path",
 })
-bind("g", "open_repository")
+bind("g", "workspaces_open_repo")
+bind("n", "workspaces_open")
