@@ -9,7 +9,6 @@
   tpm,
   sbarluaPkg,
   gh-ghq-cd-pkg,
-  rex-workspaces-pkg,
   ...
 }:
 
@@ -189,7 +188,6 @@ in
 
       # Development tools
       ghq # Repository manager
-      rex-workspaces-pkg # Git worktrees as Rex tabs
       # Helix is managed by programs.helix
 
       # Nix tools
@@ -1988,12 +1986,6 @@ in
       "sketchybar/items/widgets/wifi.lua".source = ../../config/sketchybar/items/widgets/wifi.lua;
 
       # Alacritty is managed by programs.alacritty + akari-theme module
-
-      # Rex (linked to the checkout, not the store, so `rex config reload` picks
-      # up edits without a switch)
-      "rex/init.lua".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/ghq/src/github.com/cappyzawa/nix-config/config/rex/init.lua";
-      "rex/rex-workspaces".source = "${rex-workspaces-pkg}/share/rex-workspaces/lua/rex-workspaces";
 
       # Helix is managed by programs.helix + akari-theme module
 

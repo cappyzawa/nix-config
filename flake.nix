@@ -24,10 +24,6 @@
       url = "github:cappyzawa/gh-ghq-cd";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    rex-workspaces = {
-      url = "github:babarot/rex-workspaces/v0.4.2";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
